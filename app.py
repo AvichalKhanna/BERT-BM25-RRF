@@ -9,7 +9,7 @@ import time
 app = Flask(__name__)
 CORS(app)  # allows frontend to call it
 
-retriever = HybridRetriever()
+retriever = HybridRetrieve()
 
 @app.route('/search')
 def search():
@@ -17,7 +17,7 @@ def search():
     
     t1 = time.time()
     bm25_results = retriever.bm25.search(query, top_k=10)
-    bm25_lat = round((time.time() - t1) * 1000)
+    bm25_lat = round((time.time() - t1) * 100)
 
     t2 = time.time()
     dense_results = retriever.dense.search(query, top_k=10)
